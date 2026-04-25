@@ -2326,7 +2326,7 @@ index 0000000000000000000000000000000000000000..298076a0db4e6ee6e4775ac43bf749d9
 +    }
 +}
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 4ac6b34a59e99a28eae4e5967f3a6cff0a37bcc6..b3b1aa339d30d14db1044bdaf148a5f57ae182e6 100644
+index 53adc78c0dac65d71fbad6aecfbbc713927960d9..24e7f1927a2e172e75c3ed57ee20c6f0242ba48a 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -232,6 +232,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -2337,7 +2337,7 @@ index 4ac6b34a59e99a28eae4e5967f3a6cff0a37bcc6..b3b1aa339d30d14db1044bdaf148a5f5
  
      @Override
      public @Nullable LevelChunk getChunkIfLoaded(int x, int z) {
-@@ -2767,6 +2768,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2768,6 +2769,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          return this.debugSynchronizers;
      }
  
@@ -2352,10 +2352,10 @@ index 4ac6b34a59e99a28eae4e5967f3a6cff0a37bcc6..b3b1aa339d30d14db1044bdaf148a5f5
          return toLevel.dimension() != Level.NETHER || this.getGameRules().get(GameRules.ALLOW_ENTERING_NETHER_USING_PORTALS);
      }
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 6bd77f65a2f9e745034be927d176375b7e0ce385..321764e65f2f125418f382a48f5879795a838711 100644
+index 2b3ec0a012918815ed0eda8b40647c2274a5b418..e60717b486756f66660e88055eea0f4735f351ef 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -2153,6 +2153,17 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -2152,6 +2152,17 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          return this.palettedContainerFactory;
      }
  

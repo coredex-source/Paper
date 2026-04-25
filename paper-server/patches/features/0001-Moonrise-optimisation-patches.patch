@@ -27004,7 +27004,7 @@ index de75dda2e6f17f0ae6e7f6a5620fd3eac9d389e5..6774d12d04fa848624fb8bf7a3c2b8bc
          List<Entity> passengers = this.entity.getPassengers();
          if (!passengers.equals(this.lastPassengers)) {
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dde5c1cf30 100644
+index fb67754f986986badb8980b063c47a48e990a947..1f0f9d3e6a87c1704d91d9850b985c507b0705c0 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -182,7 +182,7 @@ import net.minecraft.world.waypoints.WaypointTransmitter;
@@ -27430,7 +27430,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
                                      Entity vehicle = entity.getVehicle();
                                      if (vehicle != null) {
                                          if (!vehicle.isRemoved() && vehicle.hasPassenger(entity)) {
-@@ -634,7 +891,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -635,7 +892,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          }
  
          profiler.push("entityManagement");
@@ -27439,7 +27439,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
          profiler.pop();
          profiler.push("debugSynchronizers");
          if (this.debugSynchronizers.hasAnySubscriberFor(DebugSubscriptions.NEIGHBOR_UPDATES)) {
-@@ -651,7 +908,10 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -652,7 +909,10 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
      @Override
      public boolean shouldTickBlocksAt(final long chunkPos) {
@@ -27451,7 +27451,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
      }
  
      protected void tickTime() {
-@@ -675,7 +935,60 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -676,7 +936,60 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          this.players.stream().filter(LivingEntity::isSleeping).collect(Collectors.toList()).forEach(player -> player.stopSleepInBed(false, false));
      }
  
@@ -27512,7 +27512,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
          ChunkPos chunkPos = chunk.getPos();
          int minX = chunkPos.getMinBlockX();
          int minZ = chunkPos.getMinBlockZ();
-@@ -684,7 +997,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -685,7 +998,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
          if (!this.paperConfig().environment.disableIceAndSnow) { // Paper - Option to disable ice and snow
          for (int i = 0; i < tickSpeed; i++) {
@@ -27521,7 +27521,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
                  this.tickPrecipitation(this.getBlockRandomPos(minX, 0, minZ, 15));
              }
          }
-@@ -692,31 +1005,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -693,31 +1006,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
          profiler.popPush("tickBlocks");
          if (tickSpeed > 0) {
@@ -27554,7 +27554,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
          }
  
          profiler.pop();
-@@ -1039,6 +1328,12 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1040,6 +1329,12 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          if (fluidState.is(type)) {
              fluidState.tick(this, pos, blockState);
          }
@@ -27567,7 +27567,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
      }
  
      private void tickBlock(final BlockPos pos, final Block type) {
-@@ -1046,6 +1341,12 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1047,6 +1342,12 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          if (state.is(type)) {
              state.tick(this, pos, this.random);
          }
@@ -27580,7 +27580,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
      }
  
      // Paper start - log detailed entity tick information
-@@ -1130,6 +1431,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1131,6 +1432,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      public void save(final @Nullable ProgressListener progressListener, final boolean flush, final boolean noSave) {
@@ -27592,7 +27592,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
          ServerChunkCache chunkSource = this.getChunkSource();
          if (!noSave) {
              new org.bukkit.event.world.WorldSaveEvent(this.getWorld()).callEvent(); // CraftBukkit
-@@ -1142,13 +1448,18 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1143,13 +1449,18 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
                  progressListener.progressStage(Component.translatable("menu.savingChunks"));
              }
  
@@ -27616,7 +27616,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
      }
  
      private void saveLevelData(final boolean sync) {
-@@ -1269,7 +1580,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1270,7 +1581,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              this.removePlayerImmediately((ServerPlayer)existing, Entity.RemovalReason.DISCARDED);
          }
  
@@ -27625,7 +27625,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
      }
  
      // CraftBukkit start
-@@ -1300,7 +1611,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1301,7 +1612,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              }
              // CraftBukkit end
  
@@ -27634,7 +27634,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
          }
      }
  
-@@ -1311,7 +1622,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1312,7 +1623,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
      public boolean tryAddFreshEntityWithPassengers(final Entity entity, final org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason reason) {
          // CraftBukkit end
@@ -27643,7 +27643,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
              return false;
          } else {
              this.addFreshEntityWithPassengers(entity, reason); // CraftBukkit
-@@ -2104,7 +2415,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2105,7 +2416,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
                  }
              }
  
@@ -27652,7 +27652,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
              output.write(String.format(Locale.ROOT, "block_entity_tickers: %d\n", this.blockEntityTickers.size()));
              output.write(String.format(Locale.ROOT, "block_ticks: %d\n", this.getBlockTicks().count()));
              output.write(String.format(Locale.ROOT, "fluid_ticks: %d\n", this.getFluidTicks().count()));
-@@ -2122,13 +2433,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2123,13 +2434,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          Path chunks = rootDir.resolve("chunks.csv");
  
          try (Writer output = Files.newBufferedWriter(chunks)) {
@@ -27668,7 +27668,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
          }
  
          Path entities = rootDir.resolve("entities.csv");
-@@ -2223,8 +2534,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2224,8 +2535,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              Locale.ROOT,
              "players: %s, entities: %s [%s], block_entities: %d [%s], block_ticks: %d, fluid_ticks: %d, chunk_source: %s",
              this.players.size(),
@@ -27679,7 +27679,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
              this.blockEntityTickers.size(),
              getTypeCount(this.blockEntityTickers, TickingBlockEntity::getType),
              this.getBlockTicks().count(),
-@@ -2257,15 +2568,25 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2258,15 +2569,25 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      @Override
      public LevelEntityGetter<Entity> getEntities() {
          org.spigotmc.AsyncCatcher.catchOp("Chunk getEntities call"); // Spigot
@@ -27708,7 +27708,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
      }
  
      public void startTickingChunk(final LevelChunk levelChunk) {
-@@ -2282,8 +2603,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2283,8 +2604,8 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
      public void waitForEntities(final ChunkPos centerChunk, final int radius) {
          List<ChunkPos> chunks = ChunkPos.rangeClosed(centerChunk, radius).toList();
@@ -27719,7 +27719,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
  
              for (ChunkPos chunk : chunks) {
                  if (!this.areEntitiesLoaded(chunk.pack())) {
-@@ -2304,28 +2625,38 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2305,28 +2626,38 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      @Override
      public void close() throws IOException {
          super.close();
@@ -27764,7 +27764,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
      }
  
      public boolean anyPlayerCloseEnoughForSpawning(final BlockPos pos) {
-@@ -2342,7 +2673,10 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2343,7 +2674,10 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      public boolean canSpawnEntitiesInChunk(final ChunkPos pos) {
@@ -27776,7 +27776,7 @@ index 4f41d016209fa05bde99e3103a5c333ab99e39e2..64e8b262b3f03afa6c362dcec35056dd
      }
  
      @Override
-@@ -2390,7 +2724,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2391,7 +2725,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      public CrashReportCategory fillReportDetails(final CrashReport report) {
          CrashReportCategory category = super.fillReportDetails(report);
          WeatherData weatherData = this.getWeatherData();
@@ -30053,7 +30053,7 @@ index e07a7bda45146686a6ac2d20507df9fc8630514f..f84e651e2a34e76a0a71993332e4be1b
  
      // Paper start - Affects Spawning API
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 51b52a9e2b88b9b02f1d63b149716583f87254b9..c3378a6b43408b741d73fb680ad735587831c9fe 100644
+index 2fd4e73ed16d2d11267156840d7d9859d040317e..b8d56c7a14521cb77ba2cf619be826fb06be81da 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -87,6 +87,7 @@ import net.minecraft.world.level.storage.LevelData;
@@ -30765,7 +30765,7 @@ index 51b52a9e2b88b9b02f1d63b149716583f87254b9..c3378a6b43408b741d73fb680ad73558
              }
          }
  
-@@ -874,6 +1514,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -873,6 +1513,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
              entity.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.DISCARD);
              // Paper end - Prevent block entity and entity crashes
          }
@@ -30773,7 +30773,7 @@ index 51b52a9e2b88b9b02f1d63b149716583f87254b9..c3378a6b43408b741d73fb680ad73558
      }
  
      // Paper start - Option to prevent armor stands from doing entity lookups
-@@ -881,7 +1522,14 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -880,7 +1521,14 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
      public boolean noCollision(@Nullable Entity entity, AABB box) {
          if (entity instanceof net.minecraft.world.entity.decoration.ArmorStand && !entity.level().paperConfig().entities.armorStands.doCollisionEntityLookups)
              return false;
@@ -30789,7 +30789,7 @@ index 51b52a9e2b88b9b02f1d63b149716583f87254b9..c3378a6b43408b741d73fb680ad73558
      }
      // Paper end - Option to prevent armor stands from doing entity lookups
  
-@@ -1026,7 +1674,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -1025,7 +1673,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
          if (!this.isInValidBounds(pos)) {
              return null;
          } else {
@@ -30798,7 +30798,7 @@ index 51b52a9e2b88b9b02f1d63b149716583f87254b9..c3378a6b43408b741d73fb680ad73558
                  ? null
                  : this.getChunkAt(pos).getBlockEntity(pos, LevelChunk.EntityCreationType.IMMEDIATE);
          }
-@@ -1106,20 +1754,15 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -1105,20 +1753,15 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
      @Override
      public List<Entity> getEntities(final @Nullable Entity except, final AABB bb, final Predicate<? super Entity> selector) {
          Profiler.get().incrementCounter("getEntities");
@@ -30826,7 +30826,7 @@ index 51b52a9e2b88b9b02f1d63b149716583f87254b9..c3378a6b43408b741d73fb680ad73558
      }
  
      @Override
-@@ -1135,33 +1778,94 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -1134,33 +1777,94 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
          this.getEntities(type, bb, selector, output, Integer.MAX_VALUE);
      }
  
@@ -30941,7 +30941,7 @@ index 51b52a9e2b88b9b02f1d63b149716583f87254b9..c3378a6b43408b741d73fb680ad73558
  
      public <T extends Entity> boolean hasEntities(final EntityTypeTest<Entity, T> type, final AABB bb, final Predicate<? super T> selector) {
          Profiler.get().incrementCounter("hasEntities");
-@@ -1466,13 +2170,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
+@@ -1465,13 +2169,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable {
  
      // Paper start - allow patching this logic
      public final int getEntityCount() {
